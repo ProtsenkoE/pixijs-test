@@ -56,22 +56,24 @@ export class GameController {
 
     private setupGameLoop(): void {
         this.pixiView.app.ticker.add((ticker: Ticker) => {
-            this.update(ticker.deltaTime);
+            const deltaMS = ticker.deltaMS; // Real time in milliseconds
+            this.update(deltaMS);
         });
     }
 
-    private update(deltaTime: number): void {
-        this.autoGenerateShapes(deltaTime);
-        this.updateShapes(deltaTime);
+    private update(deltaMS: number): void {
+        this.autoGenerateShapes(deltaMS);
+        this.updateShapes(deltaMS);
         this.removeOutOfBoundsShapes();
         this.updateStatistics();
     }
 
-    private autoGenerateShapes(deltaTime: number): void {
-        const interval = 60 / this.model.shapesPerSecond;
-        this.lastShapeTime += deltaTime;
+    private autoGenerateShapes(deltaMS: number): void {
+        // Calculate interval in milliseconds (1000ms / shapes per second)
+        const intervalMS = 1000 / this.model.shapesPerSecond;
+        this.lastShapeTime += deltaMS;
 
-        if (this.lastShapeTime >= interval) {
+        if (this.lastShapeTime >= intervalMS) {
             this.lastShapeTime = 0;
 
             const bounds = this.pixiView.getAreaBounds();
@@ -82,9 +84,11 @@ export class GameController {
         }
     }
 
-    private updateShapes(deltaTime: number): void {
+    private updateShapes(deltaMS: number): void {
+        // Convert milliseconds to seconds for physics calculations
+        const deltaSec = deltaMS / 1000;
         this.shapes.forEach(shape => {
-            shape.update(this.model.gravity, deltaTime);
+            shape.update(this.model.gravity, deltaSec);
         });
     }
 

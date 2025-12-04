@@ -91,9 +91,14 @@ export class Shape {
         this.graphics.poly(points).fill(this._color);
     }
 
-    update(gravity: number, deltaTime: number): void {
-        this.velocityY += gravity * 0.016 * deltaTime;
-        this.graphics.y += this.velocityY;
+    // Update shape position based on gravity
+    // deltaSec = time in seconds (FPS-independent)
+    update(gravity: number, deltaSec: number): void {
+        // gravity is in pixels per second squared
+        this.velocityY += gravity * 100 * deltaSec;
+
+        // Position formula: position += velocity * time
+        this.graphics.y += this.velocityY * deltaSec;
     }
 
     getArea(): number {
