@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PixiJS Shapes Generator</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>PixiJS Shapes Generator</h1>
+
+      <!-- Statistics Display -->
+      <div class="stats-container">
+        <div class="stat-box">
+          <label>Number of current shapes</label>
+          <div class="stat-value" id="shape-count">0</div>
+        </div>
+        <div class="stat-box">
+          <label>Surface area occupied by shapes</label>
+          <div class="stat-value" id="surface-area">0 px²</div>
+        </div>
+      </div>
+
+      <!-- PixiJS Canvas Container -->
+      <div id="pixi-container"></div>
+
+      <!-- Controls -->
+      <div class="controls-container">
+        <div class="control-group">
+          <button id="shapes-dec" class="btn-control">−</button>
+          <div class="control-info">
+            <label>Number of shapes per sec</label>
+            <input type="number" id="shapes-per-sec" value="1" min="1" readonly />
+          </div>
+          <button id="shapes-inc" class="btn-control">+</button>
+        </div>
+
+        <div class="control-group">
+          <button id="gravity-dec" class="btn-control">−</button>
+          <div class="control-info">
+            <label>Gravity Value</label>
+            <input type="number" id="gravity-value" value="1.0" min="0.5" step="0.5" readonly />
+          </div>
+          <button id="gravity-inc" class="btn-control">+</button>
+        </div>
+      </div>
+
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
